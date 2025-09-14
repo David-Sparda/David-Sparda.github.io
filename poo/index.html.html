@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz de Daltonismo</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; background: #f4f6f9; margin: 0; }
+    header { background: #4CAF50; color: white; padding: 20px; }
+    h1 { margin: 0; }
+    .container { margin: 20px auto; max-width: 600px; padding: 20px; background: white; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    img { max-width: 280px; border-radius: 8px; margin: 15px 0; }
+    input { padding: 8px; margin: 10px; border: 1px solid #ccc; border-radius: 5px; width: 200px; }
+    button { padding: 10px 15px; background: #4CAF50; color: white; border: none; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #45a049; }
+    #feedback { font-weight: bold; margin-top: 10px; }
+    #resultadoFinal { margin-top: 20px; font-weight: bold; font-size: 1.2em; }
+    #educacao { display: none; margin-top: 30px; text-align: left; background: #eef5ee; padding: 20px; border-radius: 10px; }
+    #educacao h2 { color: #333; }
+    #educacao ul { margin-left: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Quiz de Daltonismo</h1>
+    <p>Teste sua percepção de cores e aprenda sobre daltonismo</p>
+  </header>
+
+  <div class="container" id="quizContainer">
+    <p id="pergunta">Qual a cor deste objeto?</p>
+    <img id="imagemObjeto" src="objeto1.png" alt="Objeto do Quiz">
+    
+    <form id="quizForm">
+      <input type="text" id="resposta" placeholder="Digite a cor que você vê" required>
+      <button type="submit">Responder</button>
+    </form>
+    
+    <p id="feedback"></p>
+    <p id="resultadoFinal"></p>
+  </div>
+
+  <div class="container" id="educacao">
+    <h2>Sobre o Daltonismo</h2>
+    <p>O daltonismo é uma condição visual que afeta a forma como algumas pessoas percebem as cores. Geralmente, a dificuldade está em distinguir entre o vermelho e o verde, ou entre o azul e o amarelo. Ele não impede a vida normal, mas pode dificultar tarefas em que as cores são importantes.</p>
+    
+    <h3>Dicas para convivência e aprendizagem:</h3>
+    <ul>
+      <li>Use contrastes fortes (ex.: texto escuro em fundo claro).</li>
+      <li>Não dependa apenas das cores – utilize símbolos, rótulos ou texturas.</li>
+      <li>Em gráficos, adicione legendas com palavras em vez de só cores.</li>
+      <li>Existem aplicativos e filtros digitais que simulam visão normal para daltônicos.</li>
+      <li>Empatia: respeite e compreenda que as cores podem parecer diferentes para cada pessoa.</li>
+    </ul>
+    
+    <p><strong>Atenção:</strong> Este quiz não é diagnóstico médico, apenas uma simulação educativa.</p>
+  </div>
+
+  <script>
+    const perguntas = [
+      { imagem: "objeto1.png", cor: "vermelho" }, // maçã
+      { imagem: "objeto2.png", cor: "verde" },   // folha
+      { imagem: "objeto3.png", cor: "azul" },    // bola
+      { imagem: "objeto4.png", cor: "amarelo" }, // banana
+      { imagem: "objeto5.png", cor: "roxo" },    // uva
+      { imagem: "objeto6.png", cor: "laranja" }  // laranja
+    ];
+    
+    let indice = 0;
+    let erros = 0;
+
+    function carregarPergunta() {
+      document.getElementById("imagemObjeto").src = perguntas[indice].imagem;
+      document.getElementById("resposta").value = "";
+      document.getElementById("feedback").innerText = "";
+    }
+
+    document.getElementById("quizForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      let resposta = document.getElementById("resposta").value.toLowerCase().trim();
+      if(resposta === perguntas[indice].cor) {
+        document.getElementById("feedback").innerText = "✅ Correto!";
+      } else {
+        document.getElementById("feedback").innerText = "⚠️ Resposta incorreta!";
+        erros++;
+      }
+
+      indice++;
+      if(indice < perguntas.length) {
+        setTimeout(carregarPergunta, 1200);
+      } else {
+        let resultadoTexto = erros >= 2 
+          ? "⚠️ Você apresentou dificuldade em identificar algumas cores. Isso pode indicar daltonismo (não é diagnóstico médico)." 
+          : "✅ Você identificou as cores corretamente. É improvável que tenha daltonismo.";
+        document.getElementById("resultadoFinal").innerText = resultadoTexto;
+        
+        // mostrar seção educativa
+        document.getElementById("educacao").style.display = "block";
+      }
+    });
+
+    carregarPergunta();
+  </script>
+</body>
+</html>
